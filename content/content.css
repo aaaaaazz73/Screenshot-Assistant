@@ -1,0 +1,278 @@
+/* 範圍選取介面樣式 */
+
+/* 全螢幕遮罩 */
+.screenshot-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999999;
+  cursor: crosshair;
+}
+
+/* 選取框容器 */
+.crop-box {
+  position: absolute;
+  border: 3px solid #4A90E2;
+  background-color: rgba(74, 144, 226, 0.15);
+  cursor: move;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.5),
+    0 0 20px rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.2s ease;
+}
+
+.crop-box:hover {
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.8),
+    0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/* 控制點（四個角） */
+.resize-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #4A90E2;
+  border: 4px solid white;
+  border-radius: 50%;
+  z-index: 1000001;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+  pointer-events: auto;
+}
+
+.resize-handle:hover {
+  background-color: #357ABD;
+}
+
+.resize-handle.top-left:hover,
+.resize-handle.top-right:hover,
+.resize-handle.bottom-left:hover,
+.resize-handle.bottom-right:hover {
+  transform: scale(1.2);
+}
+
+.resize-handle.top:hover {
+  transform: translateX(-50%) scale(1.2);
+}
+
+.resize-handle.bottom:hover {
+  transform: translateX(-50%) scale(1.2);
+}
+
+.resize-handle.left:hover {
+  transform: translateY(-50%) scale(1.2);
+}
+
+.resize-handle.right:hover {
+  transform: translateY(-50%) scale(1.2);
+}
+
+.resize-handle.top-left {
+  top: -14px;
+  left: -14px;
+  cursor: nw-resize;
+}
+
+.resize-handle.top {
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: n-resize;
+}
+
+.resize-handle.top-right {
+  top: -14px;
+  right: -14px;
+  cursor: ne-resize;
+}
+
+.resize-handle.left {
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: w-resize;
+}
+
+.resize-handle.right {
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: e-resize;
+}
+
+.resize-handle.bottom-left {
+  bottom: -14px;
+  left: -14px;
+  cursor: sw-resize;
+}
+
+.resize-handle.bottom {
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: s-resize;
+}
+
+.resize-handle.bottom-right {
+  bottom: -14px;
+  right: -14px;
+  cursor: se-resize;
+}
+
+/* 尺寸資訊顯示 */
+.crop-dimensions {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 提示文字 */
+.crop-hint {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif;
+  z-index: 1000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* 按鈕容器 */
+.crop-buttons {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 1000000;
+}
+
+/* 按鈕樣式 */
+.crop-button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.crop-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.crop-button:active {
+  transform: translateY(0);
+}
+
+.crop-button.confirm {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.crop-button.confirm:hover {
+  background-color: #45a049;
+}
+
+.crop-button.cancel {
+  background-color: #999;
+  color: white;
+}
+
+.crop-button.cancel:hover {
+  background-color: #888;
+}
+
+/* 浮動截圖按鈕 */
+.floating-capture-btn {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999998;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: all 0.3s ease;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif;
+}
+
+.floating-capture-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 30px rgba(102, 126, 234, 0.6);
+}
+
+.floating-capture-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.floating-capture-btn.capturing {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    transform: translateY(-50%) scale(1.05);
+  }
+}
+
+/* 浮動提示訊息 */
+.floating-message {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft JhengHei', sans-serif;
+  z-index: 999999;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.floating-message.show {
+  opacity: 1;
+  transform: translateX(0);
+}

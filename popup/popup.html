@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>競品截圖助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">競品截圖助手</h1>
+
+    <button id="captureBtn" class="btn btn-primary">
+      📸 立即截圖
+      <span class="shortcut">Ctrl+Shift+X</span>
+    </button>
+
+    <button id="setCropBtn" class="btn btn-secondary">
+      ⚙️ 設定範圍
+    </button>
+
+    <div id="cropInfo" class="crop-info" style="display: none;">
+      <div class="info-label">當前截圖範圍</div>
+      <div class="info-value" id="cropDimensions">-</div>
+    </div>
+
+    <div class="folder-section">
+      <label class="folder-label">📁 儲存位置</label>
+      <button id="selectFolderBtn" class="select-folder-btn">
+        <span id="folderPathDisplay">點擊選擇資料夾</span>
+      </button>
+      <div id="folderInfo" class="folder-info" style="display: none;">
+        <small id="folderPathText"></small>
+      </div>
+    </div>
+
+    <div class="floating-btn-section">
+      <label class="checkbox-label">
+        <input type="checkbox" id="floatingBtnToggle" class="checkbox-input">
+        <span class="checkbox-text">✨ 立即截圖浮窗</span>
+      </label>
+      <small class="help-text">在視窗右側顯示快速截圖按鈕</small>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="../utils/screenshot.js"></script>
+  <script src="../utils/fileSystem.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
